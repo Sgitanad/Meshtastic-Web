@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Meshtastic Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: white;
+            margin: 0px;
+        }
+        #h1TT{
+            margin-top: 130px;
+            font-weight: bolder;
+            font-size: 70px;
+            color: white;
+        }
+        .nav-btn {
+            background-color: rgb(52, 141, 34);
+            border: 2px solid rgb(52, 141, 34);
+            color: white;
+            font-size: 22px;
+            padding: 20px 40px;
+
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .nav-btn:hover {
+            background: white;
+            color: rgb(52, 141, 34);
+        }
+        #NGirD{
+            display: grid;
+            grid-template-columns: 1000px 250px;
+        }
+        #h1DD{
+            text-align: center;
+            background-image: url("{% static 'icons/FBD.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            color: black;
+            width: 100%;
+            height: 622px;
+            padding-top: 110px;
+            border-bottom-right-radius: 25px;
+            border-top-right-radius: 25px;
+        }
+        #h2DD{
+            display: grid;
+            grid-template-rows: 1fr 1fr 1fr;
+            
+            margin-top: 150px;
+            margin-left: 100px;
+            width: 350px;
+        }
+        .aDiv{
+            width: 350px;
+            height: 100px;
+        }
+    </style>
+
+    <script>
+        // Auto refresh dashboard every 5 seconds
+        setInterval(function () {
+            window.location.reload();
+        }, 10000);
+    </script>
+
+</head>
+<body>
+
+<div id="NGirD">
+    <div id="h1DD">
+        <h1 id="h1TT" ><b style="color: #fcf538;">Smart for green</b> <b style="font-size: 100px;">Communication</b></h1>
+    </div>
+    <div id="h2DD">
+        <a href="{% url 'messages' %}" class="aDiv" >
+            <button class="nav-btn" style="width: 350px;" >LoRa Messages</button>
+        </a>
+
+        <a href="{% url 'thermal' %}" class="aDiv" >
+            <button class="nav-btn" style="width: 350px;" >Thermal Data</button>
+        </a>
+
+        <a href="{% url 'nodes' %}" class="aDiv" >
+            <button class="nav-btn" style="width: 350px;" >Mesh Nodes</button>
+        </a>
+    </div>
+</div>
+
+</body>
+</html>
